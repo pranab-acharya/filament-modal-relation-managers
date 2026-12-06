@@ -59,14 +59,15 @@ class RelationManagerAction extends Action
         return $this->evaluate($this->compact);
     }
 
-    public function configure(): static
+    protected function setUp(): void
     {
         parent::setUp();
 
-        return $this
+        $this
             ->modalContent(function (Model $record, Component $livewire) {
                 return view('guava-modal-relation-managers::components.modal-relation-manager', [
                     'relationManager' => $this->normalizeRelationManagerClass($this->getRelationManager()),
+                    'relationManagerProperties' => $this->getRelationManagerProperties(),
                     'ownerRecord' => $record,
                     'isCompact' => $this->isCompact(),
                     'shouldHideRelationManagerHeading' => $this->shouldHideRelationManagerHeading(),
@@ -79,6 +80,20 @@ class RelationManagerAction extends Action
             })
             ->modalSubmitAction(false)
         ;
+    }
+
+    /**
+     * Properties passed via `RelationManager::make([...])`, forwarded to the Livewire component.
+     *
+     * @return array<string, mixed>
+     */
+    protected function getRelationManagerProperties(): array
+    {
+        $manager = $this->getRelationManager();
+
+        return $manager instanceof RelationManagerConfiguration
+            ? $manager->getProperties()
+            : [];
     }
 
     /**
