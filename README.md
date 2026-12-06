@@ -30,6 +30,19 @@ Your support is key to the continual advancement of our plugin. We appreciate ev
 
 While our plugin is available for all to use, if you are utilizing it for commercial purposes and believe it adds significant value to your business, we kindly ask you to consider supporting us through GitHub Sponsors. This sponsorship will assist us in continuous development and maintenance to keep our plugin robust and up-to-date. Any amount you contribute will greatly help towards reaching our goals. Join us in making this plugin even better and driving further innovation.
 
+## Compatibility
+
+| Package version | Filament | Laravel            | PHP     |
+|-----------------|----------|--------------------|---------|
+| 2.x             | ^4.0     | 11.28+, 12, 13     | ^8.2    |
+| 1.x             | ^3.0     | see 1.x release    | see 1.x release |
+
+Laravel 13 requires PHP 8.3 or higher.
+
+### Upgrading from 1.x (Filament 3)
+
+Filament 3 is no longer supported on the 2.x line. Upgrade your application to Filament 4 first (see the [official upgrade guide](https://filamentphp.com/docs/4.x/upgrade-guide)), then require `guava/filament-modal-relation-managers:^2.0`. The `RelationManagerAction` API is unchanged; note that in Filament 4 table actions are registered with `recordActions()` instead of `actions()`.
+
 ## Installation
 
 You can install the package via composer:
@@ -40,7 +53,7 @@ composer require guava/filament-modal-relation-managers
 
 ## Assets
 
-Make sure you have a custom filament theme installed (more info in the official documentation [here](https://filamentphp.com/docs/3.x/panels/themes#creating-a-custom-theme)) and add the following to your `theme.css` file property, so that our CSS overrides are correctly built:
+Make sure you have a custom filament theme installed (more info in the official documentation [here](https://filamentphp.com/docs/4.x/styling/overview#creating-a-custom-theme)) and add the following to your `theme.css` file property, so that our CSS overrides are correctly built:
 
 ```css
 @source '../../../../vendor/guava/filament-modal-relation-managers/resources/**/*';
@@ -55,7 +68,7 @@ use Guava\FilamentModalRelationManagers\Actions\RelationManagerAction;
 
 // for example in a filament table
 return $table
-    ->actions([
+    ->recordActions([
         RelationManagerAction::make('lesson-relation-manager')
             ->label('View lessons')
             ->relationManager(LessonRelationManager::make()),
